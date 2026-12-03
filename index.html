@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BebeDay 隱私權政策</title>
+<style>
+  :root { --bg: #fbfaf7; --fg: #24221f; --muted: #6b665e; --line: #e5e1d8; --accent: #2f7d6d; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --fg: #ebe8e2; --muted: #a29d94; --line: #2c3035; --accent: #6cc4b0; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.75 system-ui, -apple-system, "Noto Sans TC", "PingFang TC", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 2.2em 0 .4em; padding-top: .6em; border-top: 1px solid var(--line); }
+  .meta, .note { color: var(--muted); font-size: .92rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>BebeDay 隱私權政策</h1>
+<p class="meta">生效日期：2026 年 12 月 3 日　開發者：Chia-Yuan Hsieh　聯絡信箱：<a href="mailto:eric840324@gmail.com">eric840324@gmail.com</a></p>
+
+<p>BebeDay 是給家長與照顧者記錄寶寶日常照護與成長的 App。我們只收集提供這些功能所需的資料，不販售資料、不放廣告、不做跨 App 追蹤。這份政策說明收集了什麼、為什麼、存在哪裡，以及你如何刪除。</p>
+
+<h2>1. 我們收集的資料</h2>
+<table>
+  <tr><th>資料</th><th>用途</th><th>是否必要</th></tr>
+  <tr><td>Email 地址</td><td>登入（寄送一次性驗證碼）、辨識你的帳號</td><td>使用雲端同步時必要；示範模式不需要</td></tr>
+  <tr><td>你在家庭中的稱呼、家庭名稱</td><td>讓家人看出是誰記錄的</td><td>必要</td></tr>
+  <tr><td>寶寶資料：名字、生日、性別、照護紀錄（喝奶、副食品、睡眠、尿布、喝水等）、成長數據、健康紀錄（用藥、疫苗、看診、生病）、發展里程碑、出遊與地點紀錄、筆記</td><td>App 的核心功能：記錄、統計、提醒、成就</td><td>你自行輸入</td></tr>
+  <tr><td>照片、頭像、寶寶說話的錄音（字典）</td><td>相簿與成長紀錄</td><td>選用</td></tr>
+  <tr><td>大約位置（四捨五入到約 1 公里）</td><td>只在你按下「取得天氣」時，用來查詢當地天氣以建議穿著</td><td>選用；不會存到我們的伺服器</td></tr>
+  <tr><td>語音轉成的文字、你輸入的指令或商品網址</td><td>AI 助理把一句話整理成待確認的紀錄、讀取衣服尺寸</td><td>選用；處理完即丟棄</td></tr>
+  <tr><td>AI 使用次數（家庭、日期、次數）</td><td>每日用量上限，避免濫用</td><td>使用 AI 時</td></tr>
+</table>
+<p class="note">麥克風：語音辨識由手機系統的語音服務處理，BebeDay 只接收辨識後的文字，不保存語音。只有你在「字典」主動錄下的聲音才會儲存。</p>
+<p class="note">我們不收集：聯絡人、通話紀錄、精確定位、廣告 ID、裝置上的其他 App 資訊，也不使用第三方分析或廣告 SDK。</p>
+
+<h2>2. 資料存放與分享</h2>
+<ul>
+  <li><strong>你的裝置</strong>：所有紀錄先存在手機上，離線也能用。App 已設定不讓系統雲端備份這些資料。</li>
+  <li><strong>Supabase（雲端資料庫與檔案儲存）</strong>：同步給你邀請的家人。只有同一個家庭的成員能讀取，資料庫層用權限規則（RLS）強制檢查；照片與錄音放在不公開的儲存空間。</li>
+  <li><strong>Anthropic（Claude AI）</strong>：只在你使用 AI 助理時，傳送那一句話（或商品頁的文字）與當下時間、時區給 AI 解析，結果回到 App 讓你確認後才寫入。不會傳送你的 Email、寶寶資料或其他紀錄。依 Anthropic 的商業條款，API 資料不用於訓練模型。</li>
+  <li><strong>Open-Meteo（天氣）</strong>：只傳送四捨五入後的經緯度。</li>
+</ul>
+<p>以上服務商只代我們處理資料。我們不把資料賣給或分享給任何第三方做廣告或其他用途。所有連線都使用 HTTPS 加密。</p>
+
+<h2>3. 家庭共用</h2>
+<p>你可以用邀請碼邀請家人加入同一個家庭。家庭成員看得到這個家庭的全部紀錄與照片，「可記錄」的成員也能新增與修改。擁有者可以隨時移除成員或撤銷邀請碼。</p>
+
+<h2 id="delete-account">4. 刪除帳號與資料</h2>
+<p><strong>在 App 內刪除</strong>：「寶寶」分頁 → 家庭成員區塊最下方 →「刪除帳號」（尚未加入家庭時，在選擇家庭畫面最下方）。輸入「刪除」確認後立即執行：</p>
+<ul>
+  <li>你是唯一成員的家庭：整個刪除，包含寶寶、所有紀錄、照片、錄音、邀請碼與 AI 使用紀錄。</li>
+  <li>還有其他家人的家庭：你會離開，你之前新增的紀錄會留給家人繼續保存。若你是擁有者，需要先把擁有者轉給家人。</li>
+  <li>你的登入帳號（Email）從伺服器移除，這台裝置上的資料也會清除。</li>
+</ul>
+<p><strong>無法開啟 App 時</strong>：用你登入的 Email 寄信到 <a href="mailto:eric840324@gmail.com">eric840324@gmail.com</a>，主旨寫「刪除 BebeDay 帳號」。我們確認是帳號本人後，會在 30 天內依上面的規則刪除並回信通知。</p>
+<p>只想刪除部分資料：在 App 內刪除個別紀錄或照片即可，同步後雲端也會移除。刪除前可在「資料」匯出 CSV 與照片備份。</p>
+
+<h2>5. 保存期間</h2>
+<p>資料保存到你刪除它或刪除帳號為止。雲端服務商的系統備份可能短暫留有副本，會依其備份週期自動覆蓋。AI 與天氣請求不保存內容。</p>
+
+<h2>6. 兒童</h2>
+<p>BebeDay 是給成年家長與照顧者使用的工具，不是給兒童使用的 App。紀錄內容是關於寶寶的資料，由家長輸入與管理，家長可以隨時檢視、修改、匯出或刪除。</p>
+
+<h2>7. 安全</h2>
+<p>登入使用一次性驗證碼；雲端資料依家庭隔離並以 HTTPS 傳輸；AI 金鑰只存在伺服器端；App 不允許未加密連線，也不允許系統備份把資料帶出裝置。沒有任何系統能保證絕對安全，若發生影響你資料的安全事件，我們會盡快通知。</p>
+
+<h2>8. 醫療聲明</h2>
+<p>BebeDay 的統計、提醒與建議只供記錄參考，不是醫療建議，也不能取代醫師診斷。</p>
+
+<h2>9. 政策變更</h2>
+<p>政策有重大變更時，會在 App 內與本頁公告，並更新上方的生效日期。</p>
+
+<h2>10. 聯絡我們</h2>
+<p>對隱私有任何問題，或想查詢、更正、匯出你的資料，請寫信到 <a href="mailto:eric840324@gmail.com">eric840324@gmail.com</a>。</p>
+</main>
+</body>
+</html>
