@@ -2,96 +2,233 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BebeDay 隱私權政策</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BebeDay：寶寶的每一天，全家一起記錄</title>
+<meta name="description" content="BebeDay 是給家長的育兒紀錄 App：喝奶、睡眠、尿布、副食品、成長，用點的或用說的就能記，全家即時同步，還有食材圖鑑與旅遊護照。">
+<meta name="theme-color" content="#0284c7">
+<meta property="og:title" content="BebeDay：寶寶的每一天，全家一起記錄">
+<meta property="og:description" content="喝奶、睡眠、尿布、副食品、成長，用點的或用說的就能記，全家即時同步。">
+<meta property="og:image" content="https://bebeday.app/img/icon-192.png">
+<meta property="og:url" content="https://bebeday.app/">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script>
+  // Old links pointed at the privacy policy on this address (for example /#delete-account): send them there.
+  (function () {
+    var h = location.hash.slice(1), own = ['features', 'family', 'privacy'];
+    if (h && own.indexOf(h) < 0 && /^[\w-]+$/.test(h)) location.replace('/privacy/#' + h);
+  })();
+</script>
 <style>
-  :root { --bg: #fbfaf7; --fg: #24221f; --muted: #6b665e; --line: #e5e1d8; --accent: #2f7d6d; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --fg: #ebe8e2; --muted: #a29d94; --line: #2c3035; --accent: #6cc4b0; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.75 system-ui, -apple-system, "Noto Sans TC", "PingFang TC", sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 1.7rem; margin: 0 0 4px; }
-  h2 { font-size: 1.2rem; margin: 2.2em 0 .4em; padding-top: .6em; border-top: 1px solid var(--line); }
-  .meta, .note { color: var(--muted); font-size: .92rem; }
-  table { width: 100%; border-collapse: collapse; font-size: .94rem; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; }
-  a { color: var(--accent); }
+  :root {
+    --brand: #0284c7; --brand-deep: #025c8d; --ink: #1d2733; --muted: #5b6774;
+    --bg: #ffffff; --soft: #f1f7fb; --line: #dde7ef; --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.7 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  a { color: var(--brand); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav.links { display: flex; gap: 18px; font-size: .95rem; }
+  nav.links a { color: var(--muted); text-decoration: none; }
+  nav.links a:hover { color: var(--brand); }
+
+  .hero { background: linear-gradient(160deg, var(--brand) 0%, var(--brand-deep) 100%); color: #fff; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding-top: 56px; padding-bottom: 0; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.25; margin: 0 0 16px; letter-spacing: .02em; }
+  .hero p.lead { font-size: 1.1rem; opacity: .92; margin: 0 0 24px; max-width: 32em; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+    padding: 8px 16px; border-radius: 999px; font-size: .95rem; }
+  .hero .shots { display: flex; justify-content: center; gap: 14px; align-self: end; }
+  .hero .shots img { width: 46%; max-width: 230px; border-radius: 22px 22px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,.25); }
+  .hero .shots img:nth-child(2) { margin-top: 40px; }
+  .hero-pad { padding-bottom: 56px; }
+
+  section { padding: 72px 0; }
+  section.alt { background: var(--soft); }
+  h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 0 0 8px; text-align: center; }
+  .sub { color: var(--muted); text-align: center; margin: 0 auto 40px; max-width: 36em; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .feature .shot { background: linear-gradient(180deg, var(--soft), #e3f0f8); padding: 20px 28px 0; }
+  .feature .shot img { border-radius: 16px 16px 0 0; box-shadow: 0 6px 24px rgba(2,92,141,.18); aspect-ratio: 9 / 16; object-fit: cover; object-position: top; max-height: 340px; width: 100%; }
+  .feature .text { padding: 18px 20px 22px; }
+  .feature h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .feature p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .item { display: flex; gap: 14px; align-items: flex-start; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #e0f0fa; color: var(--brand); display: grid; place-items: center; }
+  .icon svg { width: 22px; height: 22px; }
+  .item h3 { margin: 0 0 2px; font-size: 1.02rem; }
+  .item p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+  .privacy { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; max-width: 820px; margin: 0 auto;
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .privacy .icon { width: 64px; height: 64px; border-radius: 18px; }
+  .privacy .icon svg { width: 32px; height: 32px; }
+  .privacy h2 { text-align: left; }
+  .privacy ul { margin: 8px 0 12px; padding-left: 1.2em; color: var(--muted); }
+
+  .cta { text-align: center; }
+  .cta .pill { background: var(--soft); border-color: var(--line); color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+  footer a { color: var(--muted); }
+  .demo-note { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 20px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .features, .more { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    nav.links a.hide-sm { display: none; }
+    .features, .more { grid-template-columns: 1fr; }
+    .feature .shot img { max-height: 300px; }
+    .privacy { grid-template-columns: 1fr; text-align: left; }
+    section { padding: 56px 0; }
+  }
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="32" height="32">BebeDay</a>
+    <nav class="links">
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#family">全家一起</a>
+      <a href="/privacy/">隱私權政策</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<h1>BebeDay 隱私權政策</h1>
-<p class="meta">生效日期：2026 年 12 月 3 日（12 月 4 日更新：新增問問紀錄、就醫摘要、成長影片與故事書、親友圈）　開發者：Chia-Yuan Hsieh　聯絡信箱：<a href="mailto:eric840324@gmail.com">eric840324@gmail.com</a></p>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-pad">
+        <h1>寶寶的每一天，<br>全家一起記錄</h1>
+        <p class="lead">BebeDay 是給家長的育兒紀錄 App。喝奶、睡眠、尿布、副食品、成長，點一下或說一句話就記好，爸爸媽媽、阿公阿嬤、保母都看得到同一份紀錄。</p>
+        <span class="pill">即將在 App Store 與 Google Play 推出</span>
+      </div>
+      <div class="shots" aria-hidden="true">
+        <img src="/img/record.webp" alt="" width="540" height="960">
+        <img src="/img/voice.webp" alt="" width="540" height="960">
+      </div>
+    </div>
+  </div>
 
-<p>BebeDay 是給家長與照顧者記錄寶寶日常照護與成長的 App。我們只收集提供這些功能所需的資料，不販售資料、不做跨 App 追蹤；免費版有廣告，只要求非個人化廣告，也不會把寶寶或家庭的紀錄交給廣告服務。這份政策說明收集了什麼、為什麼、存在哪裡，以及你如何刪除。</p>
+  <section id="features">
+    <div class="wrap">
+      <h2>記錄變簡單，回顧變有趣</h2>
+      <p class="sub">半夜餵奶單手也能記；每一個第一次，都變成值得收藏的印章。</p>
+      <div class="features">
+        <article class="feature">
+          <div class="shot"><img src="/img/record.webp" alt="首頁：距離上次餵奶、快速記錄按鈕" loading="lazy" width="540" height="960"></div>
+          <div class="text"><h3>一鍵記錄</h3><p>喝奶、副食品、睡眠、尿布、喝水，點一下就記好，首頁直接看到距離上次餵奶多久。</p></div>
+        </article>
+        <article class="feature">
+          <div class="shot"><img src="/img/voice.webp" alt="AI 助理把一句話整理成待確認的紀錄" loading="lazy" width="540" height="960"></div>
+          <div class="text"><h3>用說的就能記</h3><p>「半小時前喝了 120，又換了尿布」，AI 助理整理成紀錄，你看過、按確認才存。</p></div>
+        </article>
+        <article class="feature">
+          <div class="shot"><img src="/img/routine.webp" alt="一天的作息時間軸" loading="lazy" width="540" height="960"></div>
+          <div class="text"><h3>看懂寶寶的作息</h3><p>一天的時間軸、每週比較，吃睡節奏清清楚楚，也能預估下一次大概什麼時候。</p></div>
+        </article>
+        <article class="feature">
+          <div class="shot"><img src="/img/growth.webp" alt="體重成長曲線與百分位" loading="lazy" width="540" height="960"></div>
+          <div class="text"><h3>成長與健康</h3><p>身高、體重、頭圍對照 WHO 成長曲線，疫苗、就醫與用藥紀錄放在一起。</p></div>
+        </article>
+        <article class="feature">
+          <div class="shot"><img src="/img/foods.webp" alt="食材圖鑑：吃過的食材變成印章" loading="lazy" width="540" height="960"></div>
+          <div class="text"><h3>食材圖鑑</h3><p>每嘗試一種新食材就蓋一個章，超過 300 種食材，副食品進度一眼看懂。</p></div>
+        </article>
+        <article class="feature">
+          <div class="shot"><img src="/img/passport.webp" alt="旅遊護照：去過的地方蓋上印記" loading="lazy" width="540" height="960"></div>
+          <div class="text"><h3>旅遊護照</h3><p>和寶寶走過的城市、國家都留下印記，再加上成就與稱號，記錄也能很好玩。</p></div>
+        </article>
+      </div>
+      <p class="demo-note">畫面中的寶寶與紀錄都是示範資料。</p>
+    </div>
+  </section>
 
-<h2>1. 我們收集的資料</h2>
-<table>
-  <tr><th>資料</th><th>用途</th><th>是否必要</th></tr>
-  <tr><td>Email 地址</td><td>登入（寄送一次性驗證碼）、辨識你的帳號</td><td>使用雲端同步時必要；示範模式不需要</td></tr>
-  <tr><td>你在家庭中的稱呼、家庭名稱</td><td>讓家人看出是誰記錄的</td><td>必要</td></tr>
-  <tr><td>寶寶資料：名字、生日、性別、照護紀錄（喝奶、副食品、睡眠與夜醒、尿布、喝水等）、當日備註、成長數據、健康紀錄（用藥、疫苗、看診、生病）、發展里程碑、出遊與地點紀錄、筆記、收藏的副食品做法</td><td>App 的核心功能：記錄、統計、提醒、成就</td><td>你自行輸入</td></tr>
-  <tr><td>照片、頭像、寶寶說話的錄音（字典）</td><td>相簿與成長紀錄</td><td>選用</td></tr>
-  <tr><td>大約位置（四捨五入到約 1 公里）</td><td>只在你按下「取得天氣」時，用來查詢當地天氣以建議穿著</td><td>選用；不會存到我們的伺服器</td></tr>
-  <tr><td>語音轉成的文字、你輸入的指令、商品網址、你選的尺寸表截圖或副食品包裝照片</td><td>AI 助理把一句話整理成待確認的紀錄、讀取衣服尺寸、讀取包裝上的名稱與成分</td><td>選用；處理完即丟棄</td></tr>
-  <tr><td>問問紀錄的問題，與 App 算好的照護數字彙總（期間平均、最近 28 天每日的喝奶／睡眠／尿布／副食品數字、近 14 天食材、最近 3 次測量；不含備註、名字、照片）</td><td>只在你問的問題 App 無法自己算出時，由 AI 回答</td><td>選用；處理完即丟棄</td></tr>
-  <tr><td>摘要的紀錄內容（你選的時段內的喝奶、睡眠、尿布、用藥、體溫與備註）與你寫的「想看什麼」</td><td>只在你按「AI 整理重點」時，整理成給接班照顧者的交接重點</td><td>選用；處理完即丟棄</td></tr>
-  <tr><td>親友圈：家長選擇分享的照片與文字、寶寶暱稱與月齡；親友的 Email、稱呼、按的愛心與留言</td><td>把照片分享給你邀請的親友，讓他們看、按愛心、留言</td><td>選用；只有你主動發文才會上傳</td></tr>
-  <tr><td>AI 使用次數（家庭、日期、次數）</td><td>每日用量上限，避免濫用</td><td>使用 AI 時</td></tr>
-</table>
-<p class="note">麥克風：語音辨識由手機系統的語音服務處理，BebeDay 只接收辨識後的文字，不保存語音。只有你在「字典」主動錄下的聲音才會儲存。「念給我聽」使用手機內建的文字轉語音，不會把文字送到我們的伺服器。</p>
-<p class="note">我們不收集：聯絡人、通話紀錄、精確定位、裝置上的其他 App 資訊，也不使用第三方分析工具。免費版的廣告由 Google AdMob 提供，它會自行收集的裝置資料見第 2 節。</p>
+  <section class="alt" id="family">
+    <div class="wrap">
+      <h2>全家一起，交接不漏接</h2>
+      <p class="sub">換手照顧時不用再口頭交代，每個人都看得到剛剛發生了什麼。</p>
+      <div class="more">
+        <div class="item">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div><h3>家人即時同步</h3><p>邀請另一半、長輩或保母加入家庭，紀錄即時同步，可以設定每個人能看、能改什麼。</p></div>
+        </div>
+        <div class="item">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span>
+          <div><h3>交接摘要</h3><p>選一段時間，自動整理吃了多少、睡了多久、要注意什麼，換班時看一眼就懂。</p></div>
+        </div>
+        <div class="item">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          <div><h3>親友圈</h3><p>爺爺奶奶不用裝 App，用網頁就能看你分享的照片、留言按愛心，看不到其他紀錄。</p></div>
+        </div>
+        <div class="item">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+          <div><h3>每天一張照片</h3><p>365 天相簿，一天一張，滿一年還能做成成長影片和故事書。</p></div>
+        </div>
+        <div class="item">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <div><h3>提醒</h3><p>餵奶間隔、回診、疫苗、每月量身高體重、自訂提醒，時間到就通知你。</p></div>
+        </div>
+        <div class="item">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+          <div><h3>桌面小工具</h3><p>不用打開 App，在手機桌面就能看到最近的紀錄、按一下開始說話記錄。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<h2>2. 資料存放與分享</h2>
-<ul>
-  <li><strong>你的裝置</strong>：所有紀錄先存在手機上，離線也能用。App 已設定不讓系統雲端備份這些資料。</li>
-  <li><strong>Supabase（雲端資料庫與檔案儲存）</strong>：同步給你邀請的家人。只有同一個家庭的成員能讀取，資料庫層用權限規則（RLS）強制檢查；照片與錄音放在不公開的儲存空間。</li>
-  <li><strong>Anthropic（Claude AI）</strong>：只在你使用 AI 功能時傳送。AI 助理：傳送那一句話（或商品頁的文字、你選的尺寸表截圖）與當下時間、時區，另附最近 36 小時紀錄的種類與時間（例如「19:05 副食品」，不含量、食材、備註、名字），讓 AI 能理解「吃完副食品之後」這類說法；結果回到 App 讓你確認後才寫入。交接摘要：只在你按「AI 整理重點」時，傳送 App 整理好的那段時間紀錄摘要與你寫的「想看什麼」（含備註文字；App 不會加入寶寶名字、照片或你的 Email）。問問紀錄：只在 App 無法自己算出答案時，傳送你的問題與上述數字彙總（不含備註、名字、照片）。就醫摘要 PDF 在手機上產生，不會上傳。成長故事書：只在你按「請 AI 寫成故事」時，傳送每月的第一次（食材、說的話、去過的地方）、里程碑、測量與拍照天數（孩子一律以「寶寶」代稱，不含名字、照片、備註）。成長影片在手機上製作，不會上傳。疫苗手冊辨識：只在你選照片時，傳送你選的兒童健康手冊照片（最多 3 張）、寶寶生日與 App 的疫苗清單，AI 只回傳疫苗名稱、劑次、接種日期與接種單位，照片辨識完不保存；手冊上若有姓名、地址、電話，建議拍照時避開。寶寶菜單拍包裝：只在你選照片時，傳送你選的副食品包裝照片（最多 3 張），AI 只回傳商品名稱、品牌、成分、過敏原與適用月齡，照片辨識完不保存，結果填進表單由你檢查後才存。依 Anthropic 的商業條款，API 資料不用於訓練模型。</li>
-  <li><strong>Open-Meteo（天氣）</strong>：只傳送四捨五入後的經緯度。</li>
-  <li><strong>Google AdMob（廣告）</strong>：只有免費版會載入，Pro 沒有廣告。為了顯示廣告、計算成效與防止詐欺，AdMob 的程式會收集 IP 位址（可推估大概位置）、裝置識別碼（例如 Android 廣告 ID）、廣告互動與診斷資料。我們只要求非個人化廣告，不要求 iOS 的追蹤權限，也不會傳送寶寶資料、照護或健康紀錄、照片、Email 給 AdMob。歐洲經濟區、英國與瑞士的使用者會先看到同意視窗。詳見 <a href="https://policies.google.com/technologies/partner-sites">Google 如何使用合作夥伴網站或應用程式的資訊</a>。</li>
-</ul>
-<p>Supabase、Anthropic 與 Open-Meteo 只代我們處理資料；AdMob 收集的裝置資料由 Google 依其政策處理。我們不販售資料，也不把你輸入的任何紀錄提供給第三方做廣告。所有連線都使用 HTTPS 加密。</p>
+  <section id="privacy">
+    <div class="wrap">
+      <div class="privacy">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div>
+          <h2>寶寶的資料，只給家人看</h2>
+          <ul>
+            <li>不用登入也能先在手機上用；要和家人同步時才建立帳號。</li>
+            <li>紀錄只有你邀請的家人看得到，我們不販售資料，也不把紀錄交給廣告服務。</li>
+            <li>隨時可以在 App 裡匯出資料或刪除帳號。</li>
+          </ul>
+          <a href="/privacy/">閱讀完整的隱私權政策</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<h2>3. 家庭共用</h2>
-<p>你可以用邀請碼邀請家人加入同一個家庭。家庭成員看得到這個家庭的全部紀錄與照片，「可記錄」的成員也能新增與修改。擁有者可以隨時移除成員或撤銷邀請碼。</p>
-
-<h2 id="circle">3-1. 親友圈</h2>
-<p>家長可以用邀請連結請親友（例如爺爺奶奶）加入「親友圈」。親友用網頁（<a href="circle/">bebeday.app/circle/</a>）收 Email 驗證碼登入，不需要安裝 App。</p>
-<ul>
-  <li><strong>親友看得到</strong>：家長主動發到親友圈的照片與文字、寶寶暱稱與月齡、其他親友與家人的稱呼、愛心與留言。</li>
-  <li><strong>親友看不到</strong>：喝奶、睡眠、尿布、健康、成長數據、365 相簿或任何其他紀錄。親友不是家庭成員，資料庫權限規則（RLS）會擋下這些資料。</li>
-  <li><strong>照片</strong>：上傳前在手機上重新壓縮並移除拍攝地點等資訊，存在不公開的儲存空間，只用一小時內有效的連結顯示。</li>
-  <li><strong>控制權</strong>：家人可以刪除任何貼文或留言、取消邀請連結、移除親友（對方立即看不到，愛心一起刪除）。邀請連結 7 天內有效、最多 10 人使用。</li>
-  <li><strong>親友自己</strong>：可以刪除自己的留言、離開親友圈，或在網頁選單「刪除帳號」，會刪除 Email 帳號、留言與愛心。</li>
-</ul>
-
-<h2 id="delete-account">4. 刪除帳號與資料</h2>
-<p><strong>在 App 內刪除</strong>：「寶寶」分頁 → 家庭成員區塊最下方 →「刪除帳號」（尚未加入家庭時，在選擇家庭畫面最下方）。輸入「刪除」確認後立即執行：</p>
-<ul>
-  <li>你是唯一成員的家庭：整個刪除，包含寶寶、所有紀錄、照片、錄音、邀請碼、AI 使用紀錄，以及親友圈的貼文、照片、留言與親友名單。</li>
-  <li>還有其他家人的家庭：你會離開，你之前新增的紀錄會留給家人繼續保存。若你是擁有者，需要先把擁有者轉給家人。</li>
-  <li>你的登入帳號（Email）從伺服器移除，這台裝置上的資料也會清除。</li>
-</ul>
-<p><strong>無法開啟 App 時</strong>：用你登入的 Email 寄信到 <a href="mailto:eric840324@gmail.com">eric840324@gmail.com</a>，主旨寫「刪除 BebeDay 帳號」。我們確認是帳號本人後，會在 30 天內依上面的規則刪除並回信通知。</p>
-<p>只想刪除部分資料：在 App 內刪除個別紀錄或照片即可，同步後雲端也會移除。刪除前可在「資料」匯出 CSV 與照片備份。</p>
-
-<h2>5. 保存期間</h2>
-<p>資料保存到你刪除它或刪除帳號為止。雲端服務商的系統備份可能短暫留有副本，會依其備份週期自動覆蓋。AI 與天氣請求不保存內容。</p>
-
-<h2>6. 兒童</h2>
-<p>BebeDay 是給成年家長與照顧者使用的工具，不是給兒童使用的 App。紀錄內容是關於寶寶的資料，由家長輸入與管理，家長可以隨時檢視、修改、匯出或刪除。</p>
-
-<h2>7. 安全</h2>
-<p>登入使用一次性驗證碼；雲端資料依家庭隔離並以 HTTPS 傳輸；AI 金鑰只存在伺服器端；App 不允許未加密連線，也不允許系統備份把資料帶出裝置。沒有任何系統能保證絕對安全，若發生影響你資料的安全事件，我們會盡快通知。</p>
-
-<h2>8. 醫療聲明</h2>
-<p>BebeDay 的統計、提醒與建議只供記錄參考，不是醫療建議，也不能取代醫師診斷。</p>
-
-<h2>9. 政策變更</h2>
-<p>政策有重大變更時，會在 App 內與本頁公告，並更新上方的生效日期。</p>
-
-<h2>10. 聯絡我們</h2>
-<p>對隱私有任何問題，或想查詢、更正、匯出你的資料，請寫信到 <a href="mailto:eric840324@gmail.com">eric840324@gmail.com</a>。</p>
+  <section class="alt cta">
+    <div class="wrap">
+      <h2>即將推出</h2>
+      <p class="sub">BebeDay 目前在小範圍試用中，正式版將在 App Store 與 Google Play 上架。</p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© BebeDay</span>
+    <nav>
+      <a href="/privacy/">隱私權政策</a>
+      <a href="/privacy/#delete-account">刪除帳號</a>
+      <a href="/circle/">親友圈登入</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
