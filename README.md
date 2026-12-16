@@ -11,5 +11,6 @@ https://bebeday.app/（GitHub Pages 自訂網域，DNS 在 Cloudflare）
 | `/privacy-policy.html` | 轉到 `/privacy/`（舊連結） | `docs/site/privacy-policy.html`，同上 |
 | `/circle/` | 親友圈網頁 | `scripts/publish-circle.sh` |
 | `/redeem/` | 兌換 Pro 代碼 | `scripts/publish-redeem.sh` |
+| `/admin/` | 成本報表（只有管理者拿得到資料） | `scripts/publish-admin.sh` |
 
 新增最上層的檔案或資料夾時，記得加到 `.github/workflows/pages.yml` 的 `cp` 那一行。
