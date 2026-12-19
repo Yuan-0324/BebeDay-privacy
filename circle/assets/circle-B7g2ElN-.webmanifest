@@ -1,0 +1,13 @@
+{
+  "name": "BebeDay 親友圈",
+  "short_name": "親友圈",
+  "start_url": "/circle/",
+  "scope": "/circle/",
+  "display": "standalone",
+  "background_color": "#fdf7ec",
+  "theme_color": "#fdf7ec",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
